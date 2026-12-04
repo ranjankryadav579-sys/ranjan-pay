@@ -7,18 +7,18 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f3f7f5;color:#1e293b;max-width:450px;margin:auto;min-height:100vh;padding-bottom:80px}
 .hidden{display:none!important}
 #auth-screen{background:#09090b;color:#fff;min-height:100vh;padding:35px 24px;display:flex;flex-direction:column;justify-content:center}
 .logo-wrap{text-align:center;margin-bottom:25px}
-.logo-wrap img{width:230px;max-width:85%;border-radius:14px}
+.logo-wrap img{width:220px;max-width:85%;border-radius:14px}
 .field{background:#18181b;border:1px solid #27272a;border-radius:25px;padding:13px 18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .field input{border:none;background:transparent;outline:none;width:100%;font-size:15px;color:#fff}
 .auth-links{display:flex;justify-content:space-between;font-size:13px;margin:6px 5px 18px;color:#a1a1aa}
 .link-gold{color:#f59e0b;text-decoration:underline;cursor:pointer;font-weight:600}
 .agree-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;margin-bottom:18px;color:#d4d4d8}
-.btn-main{width:100%;padding:14px;background:linear-gradient(90deg,#0d8a4e,#16a34a);color:#fff;border:none;border-radius:28px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-main{width:100%;padding:14px;background:#0d8a4e;color:#fff;border:none;border-radius:28px;font-size:16px;font-weight:bold;cursor:pointer}
 .forget{text-align:center;margin-top:20px;font-size:13px;color:#f59e0b;text-decoration:underline;cursor:pointer}
 .screen{display:none;padding:15px}
 .screen.active{display:block}
@@ -26,25 +26,24 @@ body{background:#f3f7f5;color:#1e293b;max-width:450px;margin:auto;min-height:100
 .back-btn{position:absolute;left:0;top:6px;font-size:22px;cursor:pointer;color:#0d8a4e}
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .u-left{display:flex;align-items:center;gap:10px}
-.avatar{width:44px;height:44px;border-radius:50%;background:#09090b;border:2px solid #f59e0b;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:#09090b;border:2px solid #f59e0b;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.refer-banner{background:linear-gradient(135deg,#fef08a,#bbf7d0);border-radius:14px;padding:14px;text-align:center;margin-bottom:14px;border:1px solid #86efac}
-.refer-banner h4{color:#065f46;font-size:13px}
-.refer-banner .amt{font-size:24px;font-weight:900;color:#0d8a4e;margin:4px 0}
-.bal-card{background:linear-gradient(135deg,#0d8a4e,#16a34a);color:#fff;border-radius:16px;padding:18px;margin-bottom:12px}
+.refer-banner{background:#fef08a;border-radius:14px;padding:14px;text-align:center;margin-bottom:14px;border:1px solid #86efac}
+.refer-banner .amt{font-size:22px;font-weight:bold;color:#0d8a4e;margin:4px 0}
+.bal-card{background:#0d8a4e;color:#fff;border-radius:16px;padding:18px;margin-bottom:12px}
 .bal-card .num{font-size:32px;font-weight:bold;margin:8px 0}
 .detail-pill{background:#fff;color:#0d8a4e;border:none;padding:7px 24px;border-radius:20px;font-weight:bold;float:right;cursor:pointer}
-.dw-bar{background:linear-gradient(90deg,#0d8a4e,#15803d);color:#fff;border-radius:14px;padding:14px;display:flex;justify-content:space-around;text-align:center;margin-bottom:16px}
+.dw-bar{background:#15803d;color:#fff;border-radius:14px;padding:14px;display:flex;justify-content:space-around;text-align:center;margin-bottom:16px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin-bottom:18px}
 .g-box{background:#fff;padding:12px 4px;border-radius:12px;font-size:12px;font-weight:600;position:relative;cursor:pointer}
 .tag-top{position:absolute;top:-7px;right:4px;background:#0d8a4e;color:#fff;font-size:9px;padding:2px 6px;border-radius:8px}
 .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
-.cb-card{background:linear-gradient(135deg,#0d8a4e,#22c55e);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.cb-card{background:#16a34a;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
 .cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.cb-sub{background:rgba(255,255,255,0.15);padding:10px;border-radius:10px}
+.cb-sub{background:rgba(255,255,255,0.18);padding:10px;border-radius:10px}
 .warn-txt{font-size:12px;color:#0d8a4e;text-align:center;margin-bottom:12px;font-weight:600}
 .pills{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
-.pill{padding:7px 14px;border-radius:20px;background:#fff;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
+.pill{padding:7px 14px;border-radius:20px;background:#fff;font-size:12px;font-weight:bold;white-space:nowrap}
 .pill.active{background:#0d8a4e;color:#fff}
 .ord-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .btn-recv{background:#0d8a4e;color:#fff;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
@@ -92,7 +91,7 @@ body{background:#f3f7f5;color:#1e293b;max-width:450px;margin:auto;min-height:100
       <div style="font-size:20px">🔔</div>
     </div>
     <div class="refer-banner">
-      <h4>REFER SUCCESSFUL! Your friend has joined.</h4>
+      <div style="font-size:13px;font-weight:bold;color:#065f46">REFER SUCCESSFUL! Your friend has joined.</div>
       <div class="amt">YOU EARNED ₹100 🪙</div>
       <small style="color:#065f46">Instantly Credited to Your Wallet ✔</small>
     </div>
@@ -130,5 +129,5 @@ body{background:#f3f7f5;color:#1e293b;max-width:450px;margin:auto;min-height:100
     </div>
     <div class="warn-txt">⚠ Please use Freecharge or Phonepe or Mobikwik or MoneyView wallet for payment!</div>
     <div class="pills"><div class="pill active">Top Picks ▾</div><div class="pill">200-999</div><div class="pill">2000-4999</div><div class="pill">5000+</div></div>
-    <div class="ord-card"><div><strong>Order amount: 2400.00</strong><div style="font-size:12px;color:#64748b">Order quantity: 7<br>Reward: 79.20</div></div><div style="text-align:right"><button type="button" class="btn-recv" onclick="takeOrder(2400,79.20)">Receive</button><div style="font-size:11px;margin-top:4px;font-weight:bold">Final: 2479.20 INR</div></div></div>
+    <div class="ord-card"><div><strong>Order amount: 2400.00</strong><div style="font-size:12px;color:#64748b">Order quantity: 7 | Reward: 79.20</div></div><div style="text-align:right"><button type="button" class="btn-recv" onclick="takeOrder(2400,79.20)">Receive</button><div style="font-size:11px;margin-top:4px;font-weight:bold">Final: 2479.20 INR</div></div></div>
     
