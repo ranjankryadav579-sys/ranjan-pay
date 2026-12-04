@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranjan Pay</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  body { background-color: #f4f7f6; color: #222; max-width: 450px; margin: auto; min-height: 100vh; padding-bottom: 75px; }
+  #auth-screen { padding: 30px 20px; background: #fff; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .brand-title { text-align: center; color: #0b8a4b; font-size: 28px; font-weight: bold; margin-bottom: 5px; }
+  .brand-sub { text-align: center; color: #777; font-size: 14px; margin-bottom: 25px; }
+  .input-group { margin-bottom: 15px; }
+  .input-group label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; }
+  .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; }
+  .btn-primary { width: 100%; padding: 13px; background: #0b8a4b; color: #fff; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  .toggle-auth { text-align: center; margin-top: 15px; font-size: 14px; color: #0b8a4b; cursor: pointer; }
+  .screen { display: none; padding: 15px; }
+  .active-screen { display: block; }
+  .page-header { text-align: center; font-size: 18px; font-weight: bold; color: #0b8a4b; padding: 10px 0 15px; }
+  .top-user { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+  .user-info { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 42px; height: 42px; background: #cce5ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #0056b3; }
+  .banner { background: linear-gradient(135deg, #0b8a4b, #19b367); color: #fff; border-radius: 15px; padding: 18px; margin-bottom: 15px; }
+  .banner .bal { font-size: 30px; font-weight: bold; margin: 8px 0; }
+  .detail-btn { background: #fff; color: #0b8a4b; border: none; padding: 7px 22px; border-radius: 20px; font-weight: bold; float: right; }
+  .dep-with-box { background: #0b8a4b; color: #fff; border-radius: 15px; padding: 15px; display: flex; justify-content: space-around; text-align: center; margin-bottom: 18px; }
+  .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; margin-bottom: 20px; }
+  .q-item { background: #fff; padding: 12px 5px; border-radius: 12px; font-size: 12px; font-weight: 600; position: relative; }
+  .badge { position: absolute; top: -6px; right: 5px; background: #0b8a4b; color: #fff; font-size: 9px; padding: 2px 5px; border-radius: 8px; }
+  .tx-box { background: #fff; border-radius: 15px; padding: 20px; text-align: center; }
+  .tabs { display: flex; background: #fff; border-radius: 25px; padding: 4px; margin-bottom: 15px; }
+  .tab { flex: 1; text-align: center; padding: 8px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+  .tab.active { background: #0b8a4b; color: #fff; }
+  .pay-card { background: #fff; padding: 14px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .pay-left { display: flex; align-items: center; gap: 12px; }
+  .pay-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; }
+  .bonus-tag { background: #f59e0b; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 8px; margin-left: 5px; }
+  .pay-sub { font-size: 11px; color: #0284c7; margin-top: 2px; }
+  .stat-card { background: #fff; border-radius: 15px; padding: 15px; margin-bottom: 15px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .s-box { background: #f8fafc; padding: 12px; border-radius: 10px; }
+  .rate-bar { background: #e6f4ea; color: #0b8a4b; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; font-weight: bold; font-size: 13px; margin: 10px 0; }
+  .btn-yellow { width: 100%; padding: 14px; background: #eab308; color: #fff; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; margin-top: 10px; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; background: #fff; padding: 20px; border-radius: 15px; text-align: center; margin-bottom: 20px; }
+  .m-icon { width: 42px; height: 42px; background: #e6f4ea; color: #0b8a4b; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; font-weight: bold; }
+  .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 450px; background: #fff; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; border-top: 1px solid #eee; }
+  .nav-btn { text-align: center; font-size: 11px; color: #888; cursor: pointer; flex: 1; }
+  .nav-btn.active { color: #0b8a4b; font-weight: bold; }
+  .center-wallet { width: 48px; height: 48px; background: #eab308; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; margin-top: -20px; }
+</style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="brand-title">Ranjan Pay</div>
+  <div class="brand-sub" id="auth-subtitle">Apne account mein login karein</div>
+  <div class="input-group" id="name-group" style="display:none;">
+    <label>Aapka Naam</label>
+    <input type="text" id="reg-name" placeholder="Apna naam likhein">
+  </div>
+  <div class="input-group">
+    <label>Mobile Number / User ID</label>
+    <input type="text" id="auth-user" placeholder="Mobile number daalein">
+  </div>
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" id="auth-pass" placeholder="Password daalein">
+  </div>
+  <button class="btn-primary" onclick="handleAuth()" id="auth-btn">Login Karein</button>
+  <div class="toggle-auth" onclick="toggleAuthMode()" id="toggle-text">Naya account banayein (Register)</div>
+</div>
+
+<div id="app-container" style="display:none;">
+  <div id="screen-home" class="screen active-screen">
+    <div class="top-user">
+      <div class="user-info">
+        <div class="avatar">R</div>
+        <div><strong id="display-name">Ranjan</strong><div style="font-size:12px; color:#666;">ID: <span id="display-id">255331</span></div></div>
+      </div>
+      <div>🔔</div>
+    </div>
+    <div class="banner">
+      <h3 style="font-size:14px;">Available Balance</h3>
+      <div class="bal">₹ 77</div>
+      <button class="detail-btn" onclick="switchTab('stats')">Detail</button>
+      <div style="clear:both;"></div>
+    </div>
+    <div class="dep-with-box">
+      <div><p style="font-size:13px;">Deposit</p><h4>₹ 0</h4></div>
+      <div><p style="font-size:13px;">Withdrawal</p><h4>₹ 0</h4></div>
+    </div>
+    <div class="quick-grid">
+      <div class="q-item"><span class="badge">109INR</span>💱<br>USDT</div>
+      <div class="q-item">📋<br>Task</div>
+      <div class="q-item">👥<br>Team</div>
+      <div class="q-item">⚡<br>Order</div>
+    </div>
+    <div class="tx-box">
+      <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:15px;"><span>Transactions</span><span style="color:#0284c7; font-size:13px;">See All</span></div>
+      <p style="font-weight:bold;">No top-up orders yet</p>
+      <small style="color:#888;">Top up now and start the game!</small>
+    </div>
+  </div>
+
+  <div id="screen-payment" class="screen">
+    <div class="page-header">Add Tool</div>
+    <div class="tabs"><div class="tab active">Personal</div><div class="tab">Business</div></div>
+    <div class="pay-card"><div class="pay-left"><div class="pay-icon" style="background:#f97316;">F</div><div><strong>Freecharge</strong><span class="bonus-tag">Binding Bonus</span></div></div><span style="color:#0b8a4b; font-size:12px;">Payout</span></div>
+    <div class="pay-card"><div class="pay-left"><div class="pay-icon" style="background:#2563eb;">M</div><div><strong>Mobikwik</strong><span class="bonus-tag">Binding Bonus</span><div class="pay-sub">Payin 100.00 - 100000.00</div></div></div><span style="color:#0b8a4b; font-size:12px;">Payout</span></div>
+    <div class="pay-card"><div class="pay-left"><div class="pay-icon" style="background:#7c3aed;">पे</div><div><strong>PhonePe</strong><div class="pay-sub">Payin 50.00 - 1000.00</div></div></div><span style="color:#0b8a4b; font-size:12px;">Payout</span></div>
+    <div class="pay-card"><div class="pay-left"><div class="pay-icon" style="background:#0284c7;">P</div><div><strong>Paytm</strong></div></div></div>
+    <div class="pay-card"><div class="pay-left"><div class="pay-icon" style="background:#991b1b;">I</div><div><strong>IndusPay</strong><div class="pay-sub">Payin 50.00 - 100000.00</div></div></div></div>
+    <div class="pay-card"><div class="pay-left"><div class="pay-icon" style="background:#16a34a;">N</div><div><strong>Navi</strong><div class="pay-sub">Payin 50.00 - 500.00</div></div></div></div>
+  </div>
+
+  <div id="screen-stats" class="screen">
+    <div class="page-header">Statistics</div>
+    <div class="stat-card">
+      <strong>Statistics</strong>
+      <div class="stat-grid">
+        <div class="s-box"><small>Balance</small><h4>₹ 77.00</h4></div>
+        <div class="s-box"><small>Sell</small><h4>₹ 0.00</h4></div>
+        <div class="s-box"><small>Deposit</small><h4>₹ 0.00</h4></div>
+        <div class="s-box"><small>Commission</small><h4>₹ 0.00</h4></div>
+      </div>
+      <div class="rate-bar"><span>Real Time Exchange Rates(INR/USDT)</span><span>109</span></div>
+      <div class="stat-grid">
+        <div class="s-box"><small>In Process Amount</small><h4>₹ 0.00</h4></div>
+        <div class="s-box"><small>In Process Orders</small><h4>0</h4></div>
+        <div class="s-box"><small>Commission Rate</small><h4>3.30 %</h4></div>
+        <div class="s-box"><small>Estimated Income</small><h4>₹ 0.00</h4></div>
+      </div>
+    </div>
+      
